@@ -20,5 +20,10 @@ env/
 Thumbs.db
 desktop.ini
 
+# Next.js
+node_modules/
+.next/
+out/
+
 # Misc
 *.log
