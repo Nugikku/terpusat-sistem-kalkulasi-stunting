@@ -1,87 +1,96 @@
+<<<<<<< HEAD
 # Terpusat 🩺
 ### Sistem Deteksi Dini & Antropometri Balita Berbasis Decision Tree C4.5 & WHO Anthro
+=======
+# TERPUSAT
+>>>>>>> 9581289fac2cfbc374200651d51952a4db297eb1
 
-**Produk Teknologi Tepat Guna (TTG) Utama**  
-Kuliah Kerja Nyata Tematik (KKNT) Periode 10 Tahun 2026 Universitas Duta Bangsa Surakarta  
-**Lokasi**: Posyandu Padukuhan Tepus 3, Kalurahan Tepus, Kapanewon Tepus, Kabupaten Gunungkidul, D.I. Yogyakarta  
-**Dosen Pembimbing Lapangan (DPL)**: Aprilisa Arum Sari, S.T., M.Kom.  
-**Tim Pengembang**: Kelompok 39 Tim 1 (Ahmadi Adnan, David Valentino Iskandar, Salfina Etisia Syaharani, Renita Ramadhany, Ananda Syakia Musyarofah, Denik Listiana Eka Saputri, Happy Natarina Indarto)
+**Tumbuh Emas Rutin Pantau Usia Sehat Anak Tepus**
 
----
+Aplikasi web **Next.js** untuk kalkulasi skrining awal pertumbuhan balita (usia 0–60 bulan) dan informasi mitigasi gizi bagi masyarakat umum serta Posyandu di wilayah **Kapanewon Tepus, Kabupaten Gunungkidul, D.I. Yogyakarta**.
 
-## 🌟 Keunggulan Sistem
-
-1. **Akurasi Antropometri Baku Kemenkes RI**: Menggunakan piecewise linear interpolation standar kurva baku WHO Anthro & Permenkes No. 2 Tahun 2020 untuk Z-score Tinggi Badan menurut Umur ($Z_{TB/U}$) dan pita Lingkar Lengan Atas (LiLA).
-2. **Explainable AI (Decision Tree C4.5)**: Bebas dari bias "black-box". Setiap rekomendasi yang dihasilkan memiliki jejak aturan keputusan (*decision rule*) yang transparan dan dapat diverifikasi langsung oleh Bidan Desa.
-3. **Kontekstual Wilayah Karst**: Mengakomodasi faktor lingkungan khas Gunungkidul, seperti sanitasi sumur galian batuan karst kapur dan Penampungan Air Hujan (PAH).
-4. **Dual-Mode Execution**:
-   - **Mode Full-Stack API**: FastAPI backend + REST endpoints + SQLite/in-memory data store.
-   - **Mode Mandiri (Stand-Alone Offline)**: Tetap dapat dijalankan secara langsung membuka file `frontend/index.html` di browser tanpa memerlukan server aktif maupun koneksi internet di balai dusun.
+> **Program Kerja Teknologi Tepat Guna (TTG)**  
+> **KKN-T Kelompok 39 Universitas Duta Bangsa** — Kapanewon Tepus, Gunungkidul.
 
 ---
 
-## 🚀 Cara Menjalankan Aplikasi
+## Visualisasi Sistem
 
-### Metode 1: Lewat VS Code (1-Klik Debugger F5)
-1. Buka folder proyek di VS Code (`File` -> `Open Folder...`).
-2. Masuk ke panel **Run and Debug** (`Ctrl + Shift + D`).
-3. Pilih profil: **`StuntGuard: Jalankan Backend FastAPI (Port 8000)`** lalu tekan **`F5`**.
-4. Buka file `frontend/index.html` di browser Anda (atau klik kanan -> *Open with Live Server*).
-
-### Metode 2: Lewat Terminal Terintegrasi VS Code / CLI
-1. Jalankan Backend FastAPI:
-   ```bash
-   cd backend
-   python -m uvicorn main:app --reload --port 8000
-   ```
-2. Buka Frontend di Browser:
-   Buka file `frontend/index.html` langsung di browser, atau akses dokumentasi interaktif Swagger API di `http://localhost:8000/docs`.
+| Halaman Beranda | Form Skrining Balita | Hasil Skrining & Rekomendasi |
+| :---: | :---: | :---: |
+| ![Halaman Beranda TERPUSAT](public/assets/screenshot-beranda.png) | ![Form Skrining Balita](public/assets/screenshot-skrining.png) | ![Hasil Skrining](public/assets/screenshot-hasil.png) |
 
 ---
 
-## 📂 Struktur Direktori Proyek
+## Fokus dan Fitur Utama
 
-```
-stuntguard/
-├── .vscode/
-│   ├── launch.json                       # Profil debugger & run VS Code (F5)
-│   └── tasks.json                        # Build task terintegrasi VS Code
-├── backend/
-│   ├── artifacts/
-│   │   ├── dataset_stunting_tepus3.csv   # Dataset 1.000 sampel balita karst
-│   │   ├── decision_tree_stunting.pkl    # Artefak model terlatih
-│   │   ├── feature_meta.json             # Metadata kurva WHO & fitur
-│   │   └── rules_tree.txt                # Pohon keputusan teks terbaca
-│   ├── main.py                           # REST API FastAPI (Port 8000)
-│   ├── train_model.py                    # Script pelatihan Decision Tree
-│   ├── smoke_test.py                     # Smoke test otomatis endpoint
-│   └── requirements.txt                  # Dependensi Python
-├── frontend/
-│   ├── index.html                        # Multi-tab SPA 7 modul
-│   ├── style.css                         # Custom CSS murni (Emerald / Slate)
-│   └── app.js                            # Controller, fallback engine WHO, CRUD
-├── implement.md                          # Dokumen spesifikasi teknis lengkap
-└── README.md                             # Panduan penggunaan proyek
-```
+1. **Penggunaan Umum dan Posyandu**: Mudah digunakan oleh orang tua maupun kader Posyandu tanpa perlu login atau pengaturan server.
+2. **Istilah Medis dengan Arti Sederhana**: Menampilkan istilah medis seperti Z-Score TB/U, LiLA, Stunting, Growth Faltering, BBLR, ASI Eksklusif, PMT, dan Wasting disertai penjelasan bahasa sehari-hari.
+3. **Tanpa Backend atau Penyimpanan Lokal**: Seluruh kalkulasi WHO Anthro dan aturan klasifikasi berjalan langsung di browser. Daftar hasil pada halaman bersifat sementara selama tab terbuka.
+4. **Ekspor CSV / Excel Rapi**: Kolom **Tinggi Badan (cm)** dan **Berat Badan (kg)** dipisahkan ke kolom tersendiri untuk memudahkan rekapitulasi kader.
+5. **Kontak Puskesmas Kapanewon Tepus**: Menampilkan **UPT Puskesmas Tepus I** dan **UPT Puskesmas Tepus II** sebagai tujuan konsultasi dan rujukan resmi.
+6. **Notifikasi Tengah Layar**: Menampilkan notifikasi validasi, hasil perhitungan, dan status unduhan di tengah layar dengan efek blur latar belakang serta tombol **OK**.
 
 ---
 
-## 🧪 Verifikasi & Uji Klinis Smoke Test
+## Referensi Medis & Standar yang Diterapkan
 
-Jalankan test suite backend untuk memastikan zero-bug:
+Perhitungan skrining pada `lib/anthro.js` mengacu pada standar antropometri dan pedoman gizi berikut:
+
+1. **WHO Child Growth Standards (WHO Anthro 2006)**  
+   Digunakan untuk menghitung **Z-Score Tinggi Badan menurut Umur (TB/U)** anak usia 0–60 bulan menggunakan interpolasi kurva median dan standar deviasi (SD) berdasarkan jenis kelamin (laki-laki dan perempuan):
+   $$\text{Z-Score TB/U} = \frac{\text{Tinggi Badan Anak} - \text{Median WHO}}{\text{SD WHO}}$$
+
+2. **Permenkes RI No. 2 Tahun 2020 tentang Standar Antropometri Anak**  
+   Digunakan untuk mengklasifikasikan status pertumbuhan berdasarkan nilai Z-Score TB/U:
+   - `Z-Score < -3,0 SD` : **Sangat Pendek** (*Severely Stunted*)
+   - `-3,0 SD ≤ Z-Score < -2,0 SD` : **Pendek** (*Stunted*)
+   - `-2,0 SD ≤ Z-Score ≤ +3,0 SD` : **Normal** (Gizi Baik)
+   - `Z-Score > +3,0 SD` : **Tinggi**
+
+3. **Standar Evaluasi Lingkar Lengan Atas (LiLA / MUAC — WHO & Kemenkes RI)**  
+   Digunakan untuk mendeteksi risiko kekurangan gizi akut (*wasting*):
+   - `LiLA < 11,5 cm` : **Merah** (Gizi Buruk / *Wasting* Akut)
+   - `11,5 cm ≤ LiLA < 12,5 cm` : **Kuning** (Waspada / Gizi Kurang)
+   - `LiLA ≥ 12,5 cm` : **Hijau** (Gizi Baik)
+
+4. **Aturan Klasifikasi Risiko (Decision Tree C4.5)**  
+   Mengombinasikan indikator antropometri (Z-Score TB/U dan LiLA) dengan faktor risiko lokal seperti riwayat **BBLR**, status **ASI Eksklusif**, akses **air karst/kapur**, dan kepemilikan **jamban sehat**.
+
+---
+
+## Cara Menjalankan
+
 ```bash
-cd backend
-python smoke_test.py
+npm install
+npm run dev
 ```
-Hasil uji:
-- `GET /` : 200 OK
-- `POST /api/predict (Normal)` : Z-Score `+0.06 SD` (Normal)
-- `POST /api/predict (Stunted)` : Z-Score `-3.59 SD` (Risiko Tinggi Stunting)
-- `GET /api/balita` : Sukses
-- `GET /api/stats` : Sukses
+
+Lalu buka `http://localhost:3000` di browser.
+
+Untuk build produksi:
+
+```bash
+npm run build
+npm run start
+```
 
 ---
 
-## 📜 Hak Cipta & Lisensi
-Dikembangkan untuk pemenuhan luaran Produk Teknologi Tepat Guna (TTG) KKNT UDB 2026. 
-Fakultas Ilmu Komputer, Universitas Duta Bangsa Surakarta.
+## Struktur Utama
+
+- `app/layout.jsx` : Pengaturan font (`Gabarito` & `Plus Jakarta Sans`) dan metadata halaman.
+- `app/globals.css` : Token warna, bayangan lembut (*soft-dough*), tata letak responsif, dan modal notifikasi.
+- `app/page.jsx` : Halaman utama TERPUSAT.
+- `components/Navbar.jsx` : Navigasi atas (Beranda, Panduan Gizi, Istilah Medis, Kontak, dan tombol Mulai Skrining).
+- `components/NotificationModal.jsx` : Dialog notifikasi di tengah layar dengan latar blur dan tombol OK.
+- `components/TerpusatApp.jsx` : Kalkulator skrining, tampilan hasil, tabel sesi sementara, panduan gizi lokal, glosarium medis, dan kontak Puskesmas.
+- `lib/anthro.js` : Perhitungan Z-Score TB/U (WHO), evaluasi LiLA, aturan klasifikasi risiko, dan fungsi ekspor CSV/Excel.
+- `lib/data.js` : Data glosarium medis sederhana, panduan gizi lokal Tepus, dan kontak UPT Puskesmas Tepus I & II.
+- `public/assets/` : Aset gambar lokal (`hero-posyandu.jpg`, `mom-baby.jpg`, `nutrition-local.jpg`).
+
+---
+
+## Catatan
+
+Hasil perhitungan TERPUSAT merupakan skrining awal informatif dan **bukan pengganti diagnosis dokter atau bidan**. Untuk pemeriksaan resmi atau kondisi darurat, segera hubungi **UPT Puskesmas Tepus I** atau **UPT Puskesmas Tepus II**.
