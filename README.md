@@ -1,4 +1,4 @@
-# STUNT-GUARD TEPUS 3 🩺
+# Terpusat 🩺
 ### Sistem Deteksi Dini & Antropometri Balita Berbasis Decision Tree C4.5 & WHO Anthro
 
 **Produk Teknologi Tepat Guna (TTG) Utama**  
