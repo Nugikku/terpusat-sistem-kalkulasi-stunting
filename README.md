@@ -11,9 +11,9 @@ Aplikasi web **Next.js** untuk kalkulasi skrining awal pertumbuhan balita (usia 
 
 ## Visualisasi Sistem
 
-| Layanan Posyandu & Skrining | Pendampingan Ibu & Balita | Mitigasi Gizi Lokal Tepus |
+| Halaman Beranda | Form Skrining Balita | Hasil Skrining & Rekomendasi |
 | :---: | :---: | :---: |
-| ![Layanan Posyandu TERPUSAT](public/assets/hero-posyandu.jpg) | ![Pendampingan Ibu dan Balita](public/assets/mom-baby.jpg) | ![Panduan Gizi Lokal Tepus](public/assets/nutrition-local.jpg) |
+| ![Halaman Beranda TERPUSAT](public/assets/screenshot-beranda.png) | ![Form Skrining Balita](public/assets/screenshot-skrining.png) | ![Hasil Skrining](public/assets/screenshot-hasil.png) |
 
 ---
 
