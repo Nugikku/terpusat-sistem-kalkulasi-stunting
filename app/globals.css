@@ -858,6 +858,71 @@ select:disabled {
   background: var(--blush);
 }
 
+/* ---------- Screening Levels ---------- */
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.level-card {
+  background: var(--surface);
+  border-radius: var(--r-md);
+  padding: 22px;
+  box-shadow: var(--dough-card);
+  border-top: 6px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.level-card.normal {
+  border-top-color: var(--mint);
+}
+
+.level-card.waspada {
+  border-top-color: var(--butter);
+}
+
+.level-card.tinggi {
+  border-top-color: var(--blush);
+}
+
+.level-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.level-step {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--caption);
+}
+
+.level-desc {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.level-meta {
+  background: var(--ground);
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.5;
+  margin-top: auto;
+}
+
 /* ---------- Nutrition Grid ---------- */
 .nutrition-layout {
   display: grid;
@@ -1208,6 +1273,7 @@ select:disabled {
     grid-template-columns: 1fr;
   }
 
+  .levels-grid,
   .glossary-grid,
   .contacts-grid,
   .nutrition-cards {
