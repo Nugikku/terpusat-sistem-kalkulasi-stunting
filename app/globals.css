@@ -1454,12 +1454,22 @@ select:disabled {
   header,
   footer,
   .hero,
+  .hero-section,
+  #beranda,
+  #panduan-gizi,
+  #istilah-medis,
+  #kontak,
+  #skrining .section-head,
   .parallax-layer,
   .screening-form,
   .form-card,
   .no-print,
   button {
     display: none !important;
+  }
+
+  .screening-grid {
+    display: block !important;
   }
 
   .result-card,
