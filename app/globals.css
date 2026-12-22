@@ -1442,12 +1442,17 @@ select:disabled {
 @media print {
   @page {
     size: A4;
-    margin: 14mm;
+    margin: 12mm;
   }
 
+  html,
   body {
     background: #ffffff !important;
     color: #111827 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
   }
 
   nav,
@@ -1459,7 +1464,7 @@ select:disabled {
   #panduan-gizi,
   #istilah-medis,
   #kontak,
-  #skrining .section-head,
+  #skrining .section-header,
   .parallax-layer,
   .screening-form,
   .form-card,
@@ -1468,24 +1473,76 @@ select:disabled {
     display: none !important;
   }
 
-  .screening-grid {
+  main,
+  #skrining,
+  #skrining .container,
+  #skrining .section-slab {
     display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .calc-layout {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .result-card,
   .session-wrap {
+    width: 100% !important;
     box-shadow: none !important;
     border: 1px solid #d1d5db !important;
+    border-radius: 10px !important;
+    padding: 16px !important;
+    margin: 0 0 14px 0 !important;
     break-inside: avoid;
-    margin-bottom: 16px;
+    page-break-inside: avoid;
+  }
+
+  .metrics-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .metric-box {
+    box-shadow: none !important;
+    border: 1px solid #e5e7eb !important;
+    padding: 10px 12px !important;
+    break-inside: avoid;
   }
 
   .table-scroll {
     overflow: visible !important;
+    width: 100% !important;
   }
 
   .data-table {
     width: 100% !important;
-    font-size: 11px !important;
+    min-width: 0 !important;
+    table-layout: auto !important;
+    font-size: 10px !important;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 6px 6px !important;
+    word-break: break-word !important;
+  }
+
+  .status-chip {
+    font-size: 9px !important;
+    padding: 2px 6px !important;
+    white-space: normal !important;
   }
 }
