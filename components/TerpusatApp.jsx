@@ -6,6 +6,7 @@ import NotificationModal from "@/components/NotificationModal";
 import ParallaxEffects from "@/components/ParallaxEffects";
 import { hitungSkrining, eksporCsv } from "@/lib/anthro";
 import {
+  LEVEL_HASIL_SKRINING,
   GLOSARIUM_MEDIS,
   PANDUAN_GIZI_LOKAL,
   KONTAK_PUSKESMAS,
@@ -617,6 +618,49 @@ export default function TerpusatApp() {
                     </table>
                   </div>
                 )}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Level Hasil Skrining */}
+        <section id="level-skrining" className="section-space no-print">
+          <div className="container">
+            <div className="section-slab surface" data-8b-motion="swell" data-8b-enter="90">
+              <div className="section-header">
+                <h2>Arti Level Hasil Skrining</h2>
+                <p>
+                  Hasil kalkulasi dibagi menjadi 3 tingkat risiko agar orang tua
+                  dan kader Posyandu mudah memahami kondisi anak serta langkah
+                  tindak lanjut yang perlu dilakukan.
+                </p>
+              </div>
+
+              <div className="levels-grid">
+                {LEVEL_HASIL_SKRINING.map((item) => (
+                  <article
+                    key={item.level}
+                    className={`level-card ${item.tone}`}
+                    data-8b-motion="press"
+                    data-8b-enter="90"
+                  >
+                    <div className="level-card-head">
+                      <span className="level-step">{item.level}</span>
+                      <span className={`status-chip ${item.tone}`}>
+                        {item.status}
+                      </span>
+                    </div>
+                    <p className="level-desc">{item.arti}</p>
+                    <div className="level-meta">
+                      <p>
+                        <strong>Acuan:</strong> {item.kriteria}
+                      </p>
+                      <p>
+                        <strong>Tindak lanjut:</strong> {item.tindakLanjut}
+                      </p>
+                    </div>
+                  </article>
+                ))}
               </div>
             </div>
           </div>
