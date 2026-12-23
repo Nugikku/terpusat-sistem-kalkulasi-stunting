@@ -14,14 +14,14 @@ import {
 const INITIAL_FORM = {
   namaAnak: "",
   gender: "L",
-  usiaBulan: "24",
+  usiaBulan: "0",
   tinggiCm: "",
   beratKg: "",
   lilaCm: "",
   riwayatBblr: false,
-  asiEksklusif: true,
+  asiEksklusif: false,
   airKarstKapur: false,
-  jambanSehat: true,
+  jambanSehat: false,
 };
 
 export default function TerpusatApp() {

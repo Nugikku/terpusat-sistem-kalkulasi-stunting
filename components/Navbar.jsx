@@ -79,20 +79,38 @@ export default function Navbar() {
         </div>
 
         {menuOpen && (
-          <nav
-            id="mobile-nav-menu"
-            className="mobile-menu"
-            aria-label="Navigasi seluler"
-          >
-            {NAV_ITEMS.map((item) => (
-              <a key={item.href} href={item.href} onClick={closeMenu}>
-                {item.label}
+          <>
+            <div
+              className="mobile-menu-backdrop"
+              onClick={closeMenu}
+              aria-hidden="true"
+            />
+            <nav
+              id="mobile-nav-menu"
+              className="mobile-menu"
+              aria-label="Navigasi seluler"
+            >
+              <div className="mobile-menu-head">
+                <span className="brand-name">TERPUSAT</span>
+                <button
+                  type="button"
+                  className="menu-toggle"
+                  onClick={closeMenu}
+                  aria-label="Tutup menu"
+                >
+                  Tutup
+                </button>
+              </div>
+              {NAV_ITEMS.map((item) => (
+                <a key={item.href} href={item.href} onClick={closeMenu}>
+                  {item.label}
+                </a>
+              ))}
+              <a href="#skrining" className="mobile-cta" onClick={closeMenu}>
+                Mulai Skrining
               </a>
-            ))}
-            <a href="#skrining" className="mobile-cta" onClick={closeMenu}>
-              Mulai Skrining
-            </a>
-          </nav>
+            </nav>
+          </>
         )}
       </div>
     </header>
