@@ -1201,10 +1201,24 @@ select:disabled {
   font-size: 14px;
   color: rgba(255, 255, 255, 0.85);
   display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-address {
+  margin: 0;
+}
+
+.footer-meta-row {
+  display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px 24px;
+  gap: 12px 24px;
+}
+
+.footer-copyright {
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .footer-collaborators {
@@ -1212,6 +1226,7 @@ select:disabled {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+  margin-left: auto;
 }
 
 .footer-collab-label {
@@ -1243,18 +1258,9 @@ select:disabled {
   transform: translateY(-1px);
 }
 
-.footer-copyright {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  text-align: right;
-  margin-left: auto;
-}
-
 @media (max-width: 720px) {
-  .footer-copyright {
+  .footer-collaborators {
     margin-left: 0;
-    text-align: left;
   }
 }
 

@@ -824,27 +824,31 @@ export default function TerpusatApp() {
           </div>
 
           <div className="footer-bottom">
-            <div className="footer-collaborators">
-              <span className="footer-collab-label">Kolaborator:</span>
-              <div className="footer-collab-links">
-                {KOLABORATOR_KKNT.map((item) => (
-                  <a
-                    key={item.nama}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {item.nama}
-                  </a>
-                ))}
-              </div>
-            </div>
+            <p className="footer-address">
+              Kapanewon Tepus, Kabupaten Gunungkidul, Daerah Istimewa
+              Yogyakarta. Fokus informasi medis dan kesehatan anak.
+            </p>
 
-            <div className="footer-copyright">
-              <span>© {new Date().getFullYear()} KKNT-39 Universitas Duta Bangsa.</span>
-              <span>
-                Kapanewon Tepus, Kabupaten Gunungkidul, D.I. Yogyakarta.
-              </span>
+            <div className="footer-meta-row">
+              <div className="footer-copyright">
+                © {new Date().getFullYear()} KKNT-39 Universitas Duta Bangsa.
+              </div>
+
+              <div className="footer-collaborators">
+                <span className="footer-collab-label">Kolaborator:</span>
+                <div className="footer-collab-links">
+                  {KOLABORATOR_KKNT.map((item) => (
+                    <a
+                      key={item.nama}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {item.nama}
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
