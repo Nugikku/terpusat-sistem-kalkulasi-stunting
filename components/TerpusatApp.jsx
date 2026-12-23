@@ -6,6 +6,7 @@ import NotificationModal from "@/components/NotificationModal";
 import ParallaxEffects from "@/components/ParallaxEffects";
 import { hitungSkrining, eksporCsv } from "@/lib/anthro";
 import {
+  KOLABORATOR_KKNT,
   LEVEL_HASIL_SKRINING,
   GLOSARIUM_MEDIS,
   PANDUAN_GIZI_LOKAL,
@@ -823,8 +824,28 @@ export default function TerpusatApp() {
           </div>
 
           <div className="footer-bottom">
-            Kapanewon Tepus, Kabupaten Gunungkidul, Daerah Istimewa Yogyakarta.
-            Fokus informasi medis dan kesehatan anak.
+            <div className="footer-collaborators">
+              <span className="footer-collab-label">Kolaborator:</span>
+              <div className="footer-collab-links">
+                {KOLABORATOR_KKNT.map((item) => (
+                  <a
+                    key={item.nama}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {item.nama}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="footer-copyright">
+              <span>© {new Date().getFullYear()} KKNT-39 Universitas Duta Bangsa.</span>
+              <span>
+                Kapanewon Tepus, Kabupaten Gunungkidul, D.I. Yogyakarta.
+              </span>
+            </div>
           </div>
         </div>
       </footer>

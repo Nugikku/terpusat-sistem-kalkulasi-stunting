@@ -1200,6 +1200,62 @@ select:disabled {
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   font-size: 14px;
   color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.footer-collaborators {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-collab-label {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.footer-collab-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-collab-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--on-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.footer-collab-links a:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+.footer-copyright {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  text-align: right;
+  margin-left: auto;
+}
+
+@media (max-width: 720px) {
+  .footer-copyright {
+    margin-left: 0;
+    text-align: left;
+  }
 }
 
 /* ---------- Centered Blur Notification Modal ---------- */
