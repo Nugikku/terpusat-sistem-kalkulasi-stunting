@@ -829,23 +829,37 @@ export default function TerpusatApp() {
               Yogyakarta. Fokus informasi medis dan kesehatan anak.
             </p>
 
+            <div className="footer-ornament" aria-hidden="true">
+              <span className="footer-ornament-cap">‹</span>
+              <span className="footer-ornament-line" />
+              <span className="footer-ornament-label">KKNT-39 UDB</span>
+              <span className="footer-ornament-line" />
+              <span className="footer-ornament-cap">›</span>
+            </div>
+
             <div className="footer-meta-row">
               <div className="footer-copyright">
-                © {new Date().getFullYear()} KKNT-39 Universitas Duta Bangsa.
+                © {new Date().getFullYear()} KKNT-39 UNIVERSITAS DUTA BANGSA.
               </div>
 
               <div className="footer-collaborators">
-                <span className="footer-collab-label">Kolaborator:</span>
+                <span className="footer-collab-label">KOLABORATOR:</span>
                 <div className="footer-collab-links">
-                  {KOLABORATOR_KKNT.map((item) => (
-                    <a
-                      key={item.nama}
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {item.nama}
-                    </a>
+                  {KOLABORATOR_KKNT.map((item, idx) => (
+                    <span key={item.nama} className="footer-collab-item">
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {item.nama}
+                      </a>
+                      {idx < KOLABORATOR_KKNT.length - 1 && (
+                        <span className="footer-collab-sep" aria-hidden="true">
+                          ·
+                        </span>
+                      )}
+                    </span>
                   ))}
                 </div>
               </div>

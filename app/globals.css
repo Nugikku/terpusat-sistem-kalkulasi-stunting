@@ -1202,11 +1202,41 @@ select:disabled {
   color: rgba(255, 255, 255, 0.85);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .footer-address {
   margin: 0;
+}
+
+.footer-ornament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  user-select: none;
+}
+
+.footer-ornament-cap {
+  font-size: 16px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.footer-ornament-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.footer-ornament-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--butter);
+  padding: 0 4px;
+  white-space: nowrap;
 }
 
 .footer-meta-row {
@@ -1215,6 +1245,10 @@ select:disabled {
   justify-content: space-between;
   align-items: center;
   gap: 12px 24px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .footer-copyright {
@@ -1225,37 +1259,42 @@ select:disabled {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-left: auto;
 }
 
 .footer-collab-label {
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.95);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .footer-collab-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-collab-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .footer-collab-links a {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.14);
   color: var(--on-primary);
-  font-size: 13px;
-  font-weight: 600;
   text-decoration: none;
-  transition: background 150ms ease, transform 150ms ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  padding-bottom: 1px;
+  transition: color 150ms ease, border-color 150ms ease;
 }
 
 .footer-collab-links a:hover {
-  background: rgba(255, 255, 255, 0.26);
-  transform: translateY(-1px);
+  color: var(--butter);
+  border-bottom-color: var(--butter);
+}
+
+.footer-collab-sep {
+  color: rgba(255, 255, 255, 0.45);
 }
 
 @media (max-width: 720px) {
