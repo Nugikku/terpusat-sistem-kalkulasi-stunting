@@ -1195,9 +1195,7 @@ select:disabled {
 }
 
 .footer-bottom {
-  margin-top: 28px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 22px;
   font-size: 14px;
   color: rgba(255, 255, 255, 0.85);
   display: flex;
